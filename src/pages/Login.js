@@ -78,19 +78,22 @@ const Login = () => {
   return (
     <div className="min-h-screen bg-academic-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="flex justify-center">
-          <div className="w-12 h-12 bg-primary-600 rounded-lg flex items-center justify-center">
-            <span className="text-white font-bold text-xl">RP</span>
+        <div className="flex justify-center mb-8">
+          <div className="w-16 h-16 bg-primary-600 rounded-2xl flex items-center justify-center shadow-lg">
+            <span className="text-white font-bold text-2xl">RP</span>
           </div>
         </div>
-        <h2 className="mt-6 text-center text-3xl font-bold text-academic-900">
+        <h2 className="mt-2 text-center text-3xl font-extrabold text-academic-900 leading-tight">
           Sign in to your account
         </h2>
+        <p className="mt-4 text-center text-base text-academic-600">
+          Access your research papers, reviews, and administrative tools
+        </p>
         <p className="mt-2 text-center text-sm text-academic-600">
           Or{' '}
           <Link
             to="/register"
-            className="font-medium text-primary-600 hover:text-primary-500"
+            className="font-medium text-primary-600 hover:text-primary-500 transition-colors duration-200"
           >
             create a new account
           </Link>
@@ -98,14 +101,16 @@ const Login = () => {
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
+        <div className="bg-white py-10 px-6 shadow-xl sm:rounded-2xl sm:px-10 border border-academic-200">
           {error && (
-            <Alert type="error" message={error} onClose={() => setError('')} />
+            <div className="mb-6">
+              <Alert type="error" message={error} onClose={() => setError('')} />
+            </div>
           )}
 
           <form className="space-y-6" onSubmit={handleSubmit}>
             <div>
-              <label htmlFor="email" className="label">
+              <label htmlFor="email" className="block text-sm font-medium text-academic-700 mb-2">
                 Email address
               </label>
               <div className="relative">
@@ -119,17 +124,20 @@ const Login = () => {
                   onChange={handleChange}
                   onFocus={() => setFocusedField('email')}
                   onBlur={() => setFocusedField('')}
-                  className={`input-field pl-10 transition-all duration-200 ${focusedField === 'email' ? 'ring-2 ring-primary-500 border-primary-500' : ''}`}
+                  className={`block w-full px-4 py-3 border ${focusedField === 'email' ? 'border-primary-500 ring-2 ring-primary-500/20' : 'border-academic-300'} rounded-lg shadow-sm placeholder-academic-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-200 sm:text-sm`}
                   placeholder="Enter your email"
                 />
-                <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-academic-400 transition-colors duration-200">
-                  {/* Icon placeholder intentionally empty */}
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <svg className="h-5 w-5 text-academic-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                    <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                    <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                  </svg>
                 </div>
               </div>
             </div>
 
             <div>
-              <label htmlFor="password" className="label">
+              <label htmlFor="password" className="block text-sm font-medium text-academic-700 mb-2">
                 Password
               </label>
               <div className="relative">
@@ -143,16 +151,18 @@ const Login = () => {
                   onChange={handleChange}
                   onFocus={() => setFocusedField('password')}
                   onBlur={() => setFocusedField('')}
-                  className={`input-field pl-10 pr-16 transition-all duration-200 ${focusedField === 'password' ? 'ring-2 ring-primary-500 border-primary-500' : ''}`}
+                  className={`block w-full px-4 py-3 border ${focusedField === 'password' ? 'border-primary-500 ring-2 ring-primary-500/20' : 'border-academic-300'} rounded-lg shadow-sm placeholder-academic-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-200 sm:text-sm`}
                   placeholder="Enter your password"
                 />
-                <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-academic-400 transition-colors duration-200">
-                  {/* Icon placeholder intentionally empty */}
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <svg className="h-5 w-5 text-academic-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                    <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
+                  </svg>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-sm text-primary-600 hover:text-primary-500 font-medium focus:outline-none"
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-sm font-medium text-primary-600 hover:text-primary-500 focus:outline-none"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? 'Hide' : 'Show'}
@@ -166,15 +176,15 @@ const Login = () => {
                   id="remember-me"
                   name="remember-me"
                   type="checkbox"
-                  className="h-4 w-4 text-primary-600 focus:ring-primary-500 border-academic-300 rounded"
+                  className="h-4 w-4 text-primary-600 focus:ring-primary-500 border-academic-300 rounded focus:ring-offset-0"
                 />
-                <label htmlFor="remember-me" className="ml-2 block text-sm text-academic-900">
+                <label htmlFor="remember-me" className="ml-2 block text-sm text-academic-700">
                   Remember me
                 </label>
               </div>
 
               <div className="text-sm">
-                <a href="#" className="font-medium text-primary-600 hover:text-primary-500">
+                <a href="#" className="font-medium text-primary-600 hover:text-primary-500 transition-colors duration-200">
                   Forgot your password?
                 </a>
               </div>
@@ -184,17 +194,19 @@ const Login = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full btn-primary disabled:opacity-50 disabled:cursor-not-allowed relative overflow-hidden"
+                className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-all duration-200 disabled:opacity-70 disabled:cursor-not-allowed"
               >
                 {loading ? (
-                  <div className="flex items-center justify-center">
+                  <div className="flex items-center">
                     <LoadingSpinner size="sm" text="" />
                     <span className="ml-2">Signing in...</span>
                   </div>
                 ) : (
-                  <span className="flex items-center justify-center">
-                    <span>Sign in</span>
-                    <span className="ml-2 transition-transform duration-200 group-hover:translate-x-1">→</span>
+                  <span className="flex items-center">
+                    Sign in
+                    <svg className="ml-2 -mr-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
                   </span>
                 )}
               </button>
@@ -202,13 +214,13 @@ const Login = () => {
           </form>
 
           {/* Divider with "Or continue with" */}
-          <div className="mt-6">
+          <div className="mt-8">
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-academic-300" />
+                <div className="w-full border-t border-academic-300"></div>
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-2 bg-white text-academic-500">Or continue with</span>
+                <span className="px-4 bg-white text-academic-500 font-medium">Or continue with</span>
               </div>
             </div>
 
@@ -216,7 +228,7 @@ const Login = () => {
               <button
                 type="button"
                 onClick={handleGoogleLogin}
-                className="w-full flex justify-center items-center gap-3 py-2 px-4 border border-academic-300 rounded-md shadow-sm bg-white text-sm font-medium text-academic-700 hover:bg-academic-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
+                className="w-full flex justify-center items-center gap-3 py-3 px-4 border border-academic-300 rounded-lg shadow-sm bg-white text-sm font-medium text-academic-700 hover:bg-academic-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-all duration-200"
               >
                 <svg className="w-5 h-5" viewBox="0 0 24 24">
                   <path
@@ -242,13 +254,13 @@ const Login = () => {
           </div>
 
           {/* Demo Login Section */}
-          <div className="mt-6">
+          <div className="mt-8">
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-academic-300" />
+                <div className="w-full border-t border-academic-300"></div>
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-2 bg-white text-academic-500">Demo Accounts</span>
+                <span className="px-4 bg-white text-academic-500 font-medium">Try our demo accounts</span>
               </div>
             </div>
 
@@ -256,25 +268,38 @@ const Login = () => {
               <button
                 type="button"
                 onClick={() => handleDemoLogin('author')}
-                className="w-full btn-secondary"
+                className="w-full py-3 px-4 border border-academic-300 rounded-lg shadow-sm bg-white text-sm font-medium text-academic-700 hover:bg-academic-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-all duration-200"
               >
                 Demo as Author
               </button>
               <button
                 type="button"
                 onClick={() => handleDemoLogin('reviewer')}
-                className="w-full btn-secondary"
+                className="w-full py-3 px-4 border border-academic-300 rounded-lg shadow-sm bg-white text-sm font-medium text-academic-700 hover:bg-academic-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-all duration-200"
               >
                 Demo as Reviewer
               </button>
               <button
                 type="button"
                 onClick={() => handleDemoLogin('admin')}
-                className="w-full btn-secondary"
+                className="w-full py-3 px-4 border border-academic-300 rounded-lg shadow-sm bg-white text-sm font-medium text-academic-700 hover:bg-academic-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-all duration-200"
               >
                 Demo as Admin
               </button>
             </div>
+          </div>
+
+          <div className="mt-8 text-center">
+            <p className="text-xs text-academic-500">
+              By signing in, you agree to our{' '}
+              <a href="#" className="text-primary-600 hover:text-primary-500 font-medium">
+                Terms of Service
+              </a>{' '}
+              and{' '}
+              <a href="#" className="text-primary-600 hover:text-primary-500 font-medium">
+                Privacy Policy
+              </a>
+            </p>
           </div>
         </div>
       </div>
