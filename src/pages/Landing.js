@@ -93,7 +93,7 @@ const Landing = () => {
           <div className="absolute bottom-1/4 left-1/3 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-pulse animation-delay-4000"></div>
         </div>
         
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <div className="text-center max-w-4xl mx-auto">
             <div className="inline-block bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 mb-6 border border-white/20">
               <span className="text-indigo-300 text-sm font-medium">Trusted by 500+ Researchers Worldwide</span>
@@ -128,9 +128,9 @@ const Landing = () => {
         </div>
       </section>
 
-      {/* Search and Filter Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 -mt-16 relative z-10">
-        <div className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl border border-slate-200 p-8">
+      {/* Search and Filter Section — FIXED: No overlap, clean positioning */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="bg-white rounded-2xl shadow-lg border border-slate-200 p-8 transition-all duration-300 hover:shadow-xl">
           <div className="flex flex-col md:flex-row gap-6">
             {/* Search Input */}
             <div className="flex-1 relative">
@@ -146,6 +146,7 @@ const Landing = () => {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="w-full pl-12 pr-4 py-4 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200 text-slate-900 placeholder-slate-400"
+                aria-label="Search research papers"
               />
             </div>
             
@@ -155,6 +156,7 @@ const Landing = () => {
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
                 className="w-full px-4 py-4 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200 bg-white text-slate-900"
+                aria-label="Filter by category"
               >
                 <option value="all">All Categories</option>
                 {categories.slice(1).map(category => (
