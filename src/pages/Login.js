@@ -118,7 +118,7 @@ const Login = () => {
                   placeholder="Enter your email"
                 />
                 <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-academic-400 transition-colors duration-200">
-                  📧
+                  {/* Icon placeholder intentionally empty */}
                 </div>
               </div>
             </div>
@@ -138,18 +138,19 @@ const Login = () => {
                   onChange={handleChange}
                   onFocus={() => setFocusedField('password')}
                   onBlur={() => setFocusedField('')}
-                  className={`input-field pl-10 pr-10 transition-all duration-200 ${focusedField === 'password' ? 'ring-2 ring-primary-500 border-primary-500' : ''}`}
+                  className={`input-field pl-10 pr-16 transition-all duration-200 ${focusedField === 'password' ? 'ring-2 ring-primary-500 border-primary-500' : ''}`}
                   placeholder="Enter your password"
                 />
                 <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-academic-400 transition-colors duration-200">
-                  🔒
+                  {/* Icon placeholder intentionally empty */}
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-academic-400 hover:text-academic-600 transition-colors duration-200"
+                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-sm text-primary-600 hover:text-primary-500 font-medium focus:outline-none"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
                 >
-                  {showPassword ? '👁️' : '👁️‍🗨️'}
+                  {showPassword ? 'Hide' : 'Show'}
                 </button>
               </div>
             </div>
